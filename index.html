@@ -1,1 +1,187 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGNITE Launcher</title>
+    <meta name="description" content="Meet IGNITE, a Minecraft launcher built for Android.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080b0a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 22px 7%;
+            border-bottom: 1px solid #202522;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        .logo span {
+            color: #55dc83;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .tag {
+            color: #55dc83;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(55px, 12vw, 100px);
+            letter-spacing: 8px;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: #55dc83;
+        }
+
+        .subtitle {
+            color: #a4ada7;
+            max-width: 550px;
+            margin: 20px auto 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #55dc83;
+            color: #07110a;
+            padding: 13px 28px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        section {
+            padding: 65px 8%;
+            border-top: 1px solid #202522;
+        }
+
+        h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        section p {
+            color: #a4ada7;
+            max-width: 700px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #111714;
+            border: 1px solid #27332b;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            color: #55dc83;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #78847b;
+            border-top: 1px solid #202522;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">IGN<span>ITE</span></div>
+</header>
+
+<main>
+    <div class="hero">
+        <div class="tag">AN ANDROID MINECRAFT LAUNCHER</div>
+        <h1>IGN<span>ITE</span></h1>
+        <p class="subtitle">
+            A new way to experience Minecraft on Android.
+            Explore, manage and launch your Minecraft worlds
+            with IGNITE.
+        </p>
+        <a href="#about" class="button">EXPLORE IGNITE</a>
+    </div>
+
+    <section id="about">
+        <h2>About IGNITE</h2>
+        <p>
+            IGNITE is an Android Minecraft launcher project
+            designed to bring Minecraft management and
+            launching features together in one place.
+        </p>
+    </section>
+
+    <section id="features">
+        <h2>Features</h2>
+        <div class="features">
+            <div class="card">
+                <h3>Version Management</h3>
+                <p>Manage your Minecraft versions in one place.</p>
+            </div>
+
+            <div class="card">
+                <h3>World Library</h3>
+                <p>Keep your Minecraft worlds organised.</p>
+            </div>
+
+            <div class="card">
+                <h3>Engine System</h3>
+                <p>Explore the IGNITE engine and its development.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="download">
+        <h2>Coming Soon</h2>
+        <p>
+            IGNITE is under development.
+            Stay tuned for future updates and releases.
+        </p>
+    </section>
+</main>
+
+<footer>
+    © 2026 IGNITE Launcher. All rights reserved.
+</footer>
+
+</body>
+</html>
+
