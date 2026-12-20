@@ -11,6 +11,46 @@
 
 <style>
 
+/* IGNITE glowing status dot */
+
+.glow-dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #FF3548;
+
+    box-shadow:
+        0 0 5px #FF3548,
+        0 0 12px rgba(255, 53, 72, 0.8);
+
+    animation: igniteGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes igniteGlow {
+    0%, 100% {
+        opacity: 1;
+        box-shadow:
+            0 0 5px #FF3548,
+            0 0 12px rgba(255, 53, 72, 0.8);
+    }
+
+    50% {
+        opacity: 0.45;
+        box-shadow:
+            0 0 2px #FF3548,
+            0 0 5px rgba(255, 53, 72, 0.35);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glow-dot {
+        animation: none;
+    }
+}
+    
+    
 @font-face {
     font-family: "SF Pro Display";
     src: url("fonts/SF_PRO_DISPLAY_REGULAR.ttf") format("truetype");
