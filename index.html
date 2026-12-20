@@ -886,6 +886,24 @@ footer {
     }
 }
 
+
+.menu-toggle span {
+    transition: transform 0.55s ease, opacity 0.3s ease;
+}
+
+/* Three lines become two horizontal lines */
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(4px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-4px);
+}
+    
 </style>
 </head>
 
@@ -1221,6 +1239,7 @@ Mojang Studios or Microsoft.
 
 </footer>
 
+
 <script>
 
 /* Disable right-click and long-press context menu */
@@ -1228,16 +1247,21 @@ document.addEventListener("contextmenu", function(event) {
     event.preventDefault();
 });
 
-
 function toggleMenu() {
     const menu = document.getElementById("navLinks");
     const button = document.querySelector(".menu-toggle");
 
     menu.classList.toggle("active");
+    button.classList.toggle("active");
 
     button.setAttribute(
         "aria-expanded",
         menu.classList.contains("active")
+    );
+
+    button.setAttribute(
+        "aria-label",
+        menu.classList.contains("active") ? "Close menu" : "Open menu"
     );
 }
 
@@ -1246,7 +1270,10 @@ function closeMenu() {
     const button = document.querySelector(".menu-toggle");
 
     menu.classList.remove("active");
+    button.classList.remove("active");
+
     button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Open menu");
 }
 
 document.querySelectorAll(".nav-links a").forEach(link => {
