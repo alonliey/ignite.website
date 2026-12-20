@@ -85,18 +85,36 @@ button {
     z-index: 100;
 }
 
+
 .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 21px;
+    gap: 8px;
+    font-size: 20px;
     font-weight: 750;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
+.brand-name {
+    color: var(--black);
+    white-space: nowrap;
+}
+
+.brand-name span {
+    color: var(--red);
+}
+
+
+
 .brand-icon {
-    width: 33px;
-    height: 33px;
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    border-radius: 6px;
+    display: block;
+    flex-shrink: 0;
+}
+
     background: var(--red);
     border-radius: 10px;
     display: grid;
@@ -947,8 +965,8 @@ footer {
     <div class="footer-content">
 
         <a href="#home" class="brand">
-            <div class="brand-icon">I</div>
-            IGN<span>ITE</span>
+    <img src="ignite-icon.png" alt="IGNITE Logo" class="brand-icon">
+    <span class="brand-name">IGN<span>ITE</span></span>
         </a>
 
         <div class="footer-copy">
