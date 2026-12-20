@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -621,25 +620,24 @@ footer {
         display: block;
     }
 
-    .nav-links {
+    
+.nav-links {
     display: none;
     position: absolute;
     top: 67px;
     left: 0;
     right: 0;
     padding: 25px 7%;
-
     background: #111114;
     border-bottom: 1px solid var(--border);
-
     flex-direction: column;
     align-items: flex-start;
     gap: 22px;
-    }
+}
 
-    .nav-links.active {
-        display: flex;
-    }
+.nav-links.active {
+    display: flex;
+}
 
     .hero {
         padding: 90px 6% 65px;
@@ -709,6 +707,54 @@ footer {
         align-items: flex-start;
     }
 }
+
+ 
+/* IGNITE — Dark Mode Consistency */
+
+.features-section,
+.roadmap-section {
+    background: var(--light);
+}
+
+.feature-card,
+.secondary-button {
+    background-color: var(--card);
+    color: var(--white);
+}
+
+.section-heading h2,
+.about-text h2 {
+    color: var(--white);
+}
+
+.section-heading p,
+.about-text p {
+    color: var(--gray);
+}
+
+.eyebrow {
+    color: var(--red-light);
+}
+
+.navbar {
+    background: rgba(9, 9, 11, 0.96);
+    border-bottom-color: var(--border);
+}
+
+.nav-links a {
+    color: #B8B8C0;
+}
+
+.nav-links a:hover {
+    color: var(--red-light);
+}
+
+@media (max-width: 750px) {
+    .nav-links {
+        background: #111114;
+    }
+}
+
 </style>
 </head>
 
@@ -1018,24 +1064,6 @@ footer {
 
 <footer>
 
-footer {
-    border-top: 1px solid var(--border);
-    padding: 35px 8%;
-    background: #0B0B0D;
-}
-
-.footer-copy {
-    color: #85858F;
-    font-size: 12px;
-}
-
-.footer-links {
-    display: flex;
-    gap: 22px;
-    font-size: 12px;
-    color: #A1A1AA;
-}
-    
     <div class="footer-content">
 
         <a href="#home" class="brand">
