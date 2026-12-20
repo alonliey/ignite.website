@@ -13,33 +13,28 @@
 /* IGNITE glowing status dot */
 
 .glow-dot {
-    width: 7px;
-    height: 7px;
     display: inline-block;
-    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #FF3548;
-
+    background: #B8B8C0;
     box-shadow:
-        0 0 5px #FF3548,
-        0 0 12px rgba(255, 53, 72, 0.8);
-
+        0 0 5px rgba(190, 190, 200, 0.8),
+        0 0 12px rgba(130, 130, 145, 0.5),
+        0 0 20px rgba(90, 90, 105, 0.3);
     animation: igniteGlow 1.8s ease-in-out infinite;
 }
 
 @keyframes igniteGlow {
     0%, 100% {
+        opacity: 0.65;
+        box-shadow: 0 0 4px rgba(190, 190, 200, 0.5);
+    }
+    50% {
         opacity: 1;
         box-shadow:
-            0 0 5px #FF3548,
-            0 0 12px rgba(255, 53, 72, 0.8);
-    }
-
-    50% {
-        opacity: 0.45;
-        box-shadow:
-            0 0 2px #FF3548,
-            0 0 5px rgba(255, 53, 72, 0.35);
+            0 0 8px rgba(210, 210, 220, 0.9),
+            0 0 18px rgba(140, 140, 155, 0.6);
     }
 }
 
