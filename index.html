@@ -706,18 +706,16 @@ footer {
 
 /* MOBILE */
 
-@media(max-width: 750px) {
 
-    .navbar {
-        height: 67px;
-        padding: 0 6%;
+@media (max-width: 750px) {
+    .nav-links {
+        background: rgba(17, 17, 20, 0.65);
+        -webkit-backdrop-filter: blur(25px) saturate(180%);
+        backdrop-filter: blur(25px) saturate(180%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
+}
 
-    .menu-toggle {
-        display: block;
-    }
-
-    
 .nav-links {
     display: none;
     position: absolute;
@@ -725,8 +723,12 @@ footer {
     left: 0;
     right: 0;
     padding: 25px 7%;
-    background: #111114;
-    border-bottom: 1px solid var(--border);
+
+    background: rgba(17, 17, 20, 0.65);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    backdrop-filter: blur(25px) saturate(180%);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     flex-direction: column;
     align-items: flex-start;
     gap: 22px;
@@ -867,8 +869,11 @@ footer {
     
 
 .navbar {
-    background: rgba(9, 9, 11, 0.96);
-    border-bottom-color: var(--border);
+    background: rgba(11, 11, 13, 0.38);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    backdrop-filter: blur(25px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.15);
 }
 
 .nav-links a {
