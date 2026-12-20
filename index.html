@@ -11,12 +11,6 @@
 <style>
 
 
-<div class="ignite-transform">
-    <span class="transform-line line-one"></span>
-    <span class="transform-line line-two"></span>
-</div>
-
-
 /* IGNITE Cross-to-Equals Animation */
 
 .ignite-transform {
@@ -263,22 +257,13 @@ button {
     border-radius: 7px;
 }
 
-.menu-toggle {
-    display: none;
-    border: none;
-    background: none;
-    color: white;
-    font-size: 26px;
-    cursor: pointer;
-}
 
-    
-/* IGNITE Animated Menu Icon */
+/* IGNITE — Animated Mobile Menu */
 
 .menu-toggle {
     width: 38px;
     height: 38px;
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -296,33 +281,72 @@ button {
     height: 2px;
     border-radius: 10px;
     background: #FFFFFF;
-    transition:
-        transform 0.55s cubic-bezier(.22, 1, .36, 1),
-        opacity 0.3s ease,
-        width 0.4s ease;
+    transform-origin: center;
 }
 
-/* Open: three lines become two horizontal lines */
+/* Mobile menu icon */
+@media (max-width: 750px) {
+    .menu-toggle {
+        display: flex;
+    }
+}
+
+/* Open: three lines → cross → two horizontal lines */
+
 .menu-toggle.active span:nth-child(1) {
-    transform: translateY(4px);
+    animation: topLineOpen 650ms ease-in-out forwards;
 }
 
 .menu-toggle.active span:nth-child(2) {
-    transform: translateY(-4px);
-    opacity: 0;
+    animation: middleLineOpen 650ms ease-in-out forwards;
 }
 
 .menu-toggle.active span:nth-child(3) {
-    transform: translateY(-4px);
+    animation: bottomLineOpen 650ms ease-in-out forwards;
 }
 
-/* Optional focus styling */
-.menu-toggle:focus-visible {
-    outline: 2px solid #E32636;
-    outline-offset: 4px;
-    border-radius: 6px;
+/* Top line: diagonal, then horizontal */
+@keyframes topLineOpen {
+    0% {
+        transform: translateY(0) rotate(0);
+    }
+    45% {
+        transform: translateY(4px) rotate(45deg);
+    }
+    100% {
+        transform: translateY(-4px) rotate(0);
+    }
 }
 
+/* Middle line disappears */
+@keyframes middleLineOpen {
+    0%, 35% {
+        opacity: 1;
+    }
+    65%, 100% {
+        opacity: 0;
+    }
+}
+
+/* Bottom line: diagonal, then horizontal */
+@keyframes bottomLineOpen {
+    0% {
+        transform: translateY(0) rotate(0);
+    }
+    45% {
+        transform: translateY(-4px) rotate(-45deg);
+    }
+    100% {
+        transform: translateY(4px) rotate(0);
+    }
+}
+
+/* Closing animation */
+.menu-toggle:not(.active) span {
+    animation: none;
+    transform: none;
+    opacity: 1;
+}
 
 /* HERO */
 
