@@ -10,7 +10,70 @@
 
 <style>
 
-/* IGNITE glowing status dot */
+
+<div class="ignite-transform">
+    <span class="transform-line line-one"></span>
+    <span class="transform-line line-two"></span>
+</div>
+
+
+/* IGNITE Cross-to-Equals Animation */
+
+.ignite-transform {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.transform-line {
+    position: absolute;
+    width: 25px;
+    height: 2.5px;
+    border-radius: 10px;
+    background: #E32636;
+    animation-duration: 2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.line-one {
+    animation-name: crossToEqualsOne;
+}
+
+.line-two {
+    animation-name: crossToEqualsTwo;
+}
+
+@keyframes crossToEqualsOne {
+    0%, 100% {
+        transform: translateY(0) rotate(45deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(0deg);
+    }
+}
+
+@keyframes crossToEqualsTwo {
+    0%, 100% {
+        transform: translateY(0) rotate(-45deg);
+    }
+
+    50% {
+        transform: translateY(5px) rotate(0deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .transform-line {
+        animation: none;
+    }
+}
+    
+    /* IGNITE glowing status dot */
 
 .glow-dot {
     display: inline-block;
