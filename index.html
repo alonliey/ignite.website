@@ -258,96 +258,50 @@ button {
 }
 
 
-/* IGNITE — Animated Mobile Menu */
+/* IGNITE Two-Line Menu Animation */
 
 .menu-toggle {
-    width: 38px;
-    height: 38px;
     display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+    width: 42px;
+    height: 42px;
     padding: 0;
     border: none;
     background: transparent;
     cursor: pointer;
-    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
 
 .menu-toggle span {
     display: block;
-    width: 23px;
+    width: 24px;
     height: 2px;
-    border-radius: 10px;
+    border-radius: 50px;
     background: #FFFFFF;
     transform-origin: center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Mobile menu icon */
+/* = transforms into X */
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Mobile visibility */
+
 @media (max-width: 750px) {
     .menu-toggle {
         display: flex;
     }
 }
-
-/* Open: three lines → cross → two horizontal lines */
-
-.menu-toggle.active span:nth-child(1) {
-    animation: topLineOpen 650ms ease-in-out forwards;
-}
-
-.menu-toggle.active span:nth-child(2) {
-    animation: middleLineOpen 650ms ease-in-out forwards;
-}
-
-.menu-toggle.active span:nth-child(3) {
-    animation: bottomLineOpen 650ms ease-in-out forwards;
-}
-
-/* Top line: diagonal, then horizontal */
-@keyframes topLineOpen {
-    0% {
-        transform: translateY(0) rotate(0);
-    }
-    45% {
-        transform: translateY(4px) rotate(45deg);
-    }
-    100% {
-        transform: translateY(-4px) rotate(0);
-    }
-}
-
-/* Middle line disappears */
-@keyframes middleLineOpen {
-    0%, 35% {
-        opacity: 1;
-    }
-    65%, 100% {
-        opacity: 0;
-    }
-}
-
-/* Bottom line: diagonal, then horizontal */
-@keyframes bottomLineOpen {
-    0% {
-        transform: translateY(0) rotate(0);
-    }
-    45% {
-        transform: translateY(-4px) rotate(-45deg);
-    }
-    100% {
-        transform: translateY(4px) rotate(0);
-    }
-}
-
-/* Closing animation */
-.menu-toggle:not(.active) span {
-    animation: none;
-    transform: none;
-    opacity: 1;
-}
-
+    
 /* HERO */
 
 .hero {
@@ -910,22 +864,8 @@ footer {
     }
 }
 
-
-.menu-toggle span {
-    transition: transform 0.55s ease, opacity 0.3s ease;
-}
-
-/* Three lines become two horizontal lines */
-.menu-toggle.active span:nth-child(1) {
-    transform: translateY(4px);
-}
-
-.menu-toggle.active span:nth-child(2) {
-    opacity: 0;
-}
-
-.menu-toggle.active span:nth-child(3) {
-    transform: translateY(-4px);
+.menu-toggle {
+    display: flex;
 }
     
 </style>
@@ -946,7 +886,6 @@ footer {
         onclick="toggleMenu()"
         aria-label="Open menu"
         aria-expanded="false">
-    <span></span>
     <span></span>
     <span></span>
 </button>
