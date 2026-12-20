@@ -2,186 +2,972 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IGNITE Launcher</title>
-    <meta name="description" content="Meet IGNITE, a Minecraft launcher built for Android.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            background: #080b0a;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
+<title>IGNITE — Minecraft, Reimagined.</title>
+<meta name="description" content="Meet IGNITE, a Minecraft launcher for Android. A new way to manage and experience Minecraft.">
 
-        header {
-            padding: 22px 7%;
-            border-bottom: 1px solid #202522;
-        }
+<style>
+@font-face {
+    font-family: "SF Pro Display";
+    src: local("SF Pro Display");
+    font-weight: 100 900;
+}
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            letter-spacing: 4px;
-        }
+:root {
+    --red: #c82032;
+    --red-light: #e53945;
+    --black: #171717;
+    --white: #ffffff;
+    --gray: #777777;
+    --light: #f7f7f7;
+    --border: #ededed;
+}
 
-        .logo span {
-            color: #55dc83;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 40px 20px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .tag {
-            color: #55dc83;
-            font-size: 12px;
-            letter-spacing: 3px;
-            margin-bottom: 20px;
-        }
+body {
+    font-family: "SF Pro Display", -apple-system,
+                 BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--black);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+}
 
-        h1 {
-            font-size: clamp(55px, 12vw, 100px);
-            letter-spacing: 8px;
-            line-height: 1.2;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        h1 span {
-            color: #55dc83;
-        }
+button {
+    font: inherit;
+}
 
-        .subtitle {
-            color: #a4ada7;
-            max-width: 550px;
-            margin: 20px auto 30px;
-        }
+/* NAVIGATION */
 
-        .button {
-            display: inline-block;
-            background: #55dc83;
-            color: #07110a;
-            padding: 13px 28px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-        }
+.navbar {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-        section {
-            padding: 65px 8%;
-            border-top: 1px solid #202522;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
 
-        h2 {
-            font-size: 30px;
-            margin-bottom: 20px;
-        }
+.brand-icon {
+    width: 33px;
+    height: 33px;
+    background: var(--red);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+}
 
-        section p {
-            color: #a4ada7;
-            max-width: 700px;
-        }
+.brand span {
+    color: var(--red);
+}
 
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-            margin-top: 30px;
-        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    font-size: 14px;
+    font-weight: 550;
+    color: #555;
+}
 
-        .card {
-            background: #111714;
-            border: 1px solid #27332b;
-            padding: 25px;
-            border-radius: 8px;
-        }
+.nav-links a:hover {
+    color: var(--red);
+}
 
-        .card h3 {
-            color: #55dc83;
-            margin-bottom: 10px;
-        }
+.nav-download {
+    background: var(--red);
+    color: white !important;
+    padding: 11px 20px;
+    border-radius: 7px;
+}
 
-        footer {
-            padding: 25px;
-            text-align: center;
-            color: #78847b;
-            border-top: 1px solid #202522;
-            font-size: 13px;
-        }
-    </style>
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding: 105px 8% 95px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--red);
+    background: #fff1f2;
+    border: 1px solid #ffe0e3;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 12vw, 125px);
+    letter-spacing: -7px;
+    line-height: 1;
+    font-weight: 800;
+    margin-top: 32px;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero-description {
+    max-width: 540px;
+    margin: 26px auto;
+    color: var(--gray);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 650;
+    transition: .2s;
+}
+
+.primary-button {
+    background: var(--red);
+    color: white;
+}
+
+.primary-button:hover {
+    background: #a91929;
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    border: 1px solid #ddd;
+    background: white;
+}
+
+.secondary-button:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.hero-note {
+    margin-top: 22px;
+    color: #999;
+    font-size: 12px;
+}
+
+/* PRODUCT PREVIEW */
+
+.preview-section {
+    padding: 0 8% 90px;
+}
+
+.preview {
+    max-width: 1050px;
+    margin: auto;
+    min-height: 390px;
+    background: #171717;
+    border-radius: 18px;
+    padding: 35px;
+    overflow: hidden;
+    color: white;
+    position: relative;
+}
+
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.preview-logo {
+    color: white;
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.preview-logo span {
+    color: #ed4858;
+}
+
+.preview-content {
+    margin-top: 65px;
+    max-width: 500px;
+}
+
+.preview-label {
+    color: #ed4858;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.preview-content h2 {
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin: 14px 0;
+}
+
+.preview-content p {
+    color: #aaa;
+    line-height: 1.7;
+    font-size: 14px;
+    max-width: 380px;
+}
+
+.preview-orb {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.12);
+    display: grid;
+    place-items: center;
+}
+
+.preview-orb::before {
+    content: "";
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c82032 0%, #68151f 45%, #171717 75%);
+    filter: blur(3px);
+}
+
+.preview-orb::after {
+    content: "IGNITE";
+    position: absolute;
+    font-size: 37px;
+    font-weight: 850;
+    letter-spacing: 5px;
+}
+
+/* COMMON SECTIONS */
+
+.section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+.section-tag {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--gray);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* FEATURES */
+
+.features-section {
+    background: var(--light);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #e7b2b7;
+}
+
+.feature-number {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.feature-card h3 {
+    margin: 23px 0 10px;
+    font-size: 20px;
+}
+
+.feature-card p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: clamp(36px, 5vw, 54px);
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin: 18px 0;
+}
+
+.about-text p {
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.about-box {
+    background: #fff2f3;
+    padding: 45px;
+    border-radius: 15px;
+    border: 1px solid #ffe0e3;
+}
+
+.about-box .big {
+    font-size: 65px;
+    font-weight: 850;
+    color: var(--red);
+    letter-spacing: -4px;
+}
+
+.about-box p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ROADMAP */
+
+.roadmap-section {
+    background: var(--light);
+}
+
+.roadmap {
+    max-width: 750px;
+}
+
+.roadmap-item {
+    display: flex;
+    gap: 22px;
+    padding: 25px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.roadmap-dot {
+    width: 11px;
+    height: 11px;
+    background: var(--red);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+}
+
+.roadmap-item h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.roadmap-item p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.status {
+    display: inline-block;
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+/* DOWNLOAD */
+
+.download-section {
+    padding: 100px 8%;
+}
+
+.download-box {
+    background: var(--black);
+    color: white;
+    text-align: center;
+    padding: 75px 25px;
+    border-radius: 16px;
+}
+
+.download-box h2 {
+    font-size: clamp(35px, 6vw, 60px);
+    letter-spacing: -2px;
+    margin-bottom: 15px;
+}
+
+.download-box p {
+    color: #aaa;
+    max-width: 480px;
+    margin: 0 auto 28px;
+    line-height: 1.7;
+}
+
+.download-box .primary-button {
+    background: var(--red);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 8%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-copy {
+    color: #999;
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 22px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+
+    .navbar {
+        height: 67px;
+        padding: 0 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 67px;
+        left: 0;
+        right: 0;
+        padding: 25px 7%;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 90px 6% 65px;
+    }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .preview-section {
+        padding: 0 5% 65px;
+    }
+
+    .preview {
+        padding: 27px;
+        min-height: 370px;
+    }
+
+    .preview-content {
+        margin-top: 60px;
+    }
+
+    .preview-orb {
+        width: 170px;
+        height: 170px;
+        right: -45px;
+        top: 65%;
+        opacity: .45;
+    }
+
+    .preview-orb::before {
+        width: 130px;
+        height: 130px;
+    }
+
+    .preview-orb::after {
+        font-size: 20px;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-box {
+        padding: 30px;
+    }
+
+    .download-section {
+        padding: 70px 5%;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">IGN<span>ITE</span></div>
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="#home" class="brand">
+        <div class="brand-icon">I</div>
+        IGN<span>ITE</span>
+    </a>
+
+    <button class="menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        onclick="toggleMenu()">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#roadmap">Development</a>
+        <a href="#download" class="nav-download">Download</a>
+    </nav>
+
 </header>
 
 <main>
-    <div class="hero">
-        <div class="tag">AN ANDROID MINECRAFT LAUNCHER</div>
-        <h1>IGN<span>ITE</span></h1>
-        <p class="subtitle">
-            A new way to experience Minecraft on Android.
-            Explore, manage and launch your Minecraft worlds
-            with IGNITE.
-        </p>
-        <a href="#about" class="button">EXPLORE IGNITE</a>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="eyebrow">
+        ● BUILT FOR MINECRAFT ON ANDROID
     </div>
 
-    <section id="about">
-        <h2>About IGNITE</h2>
+    <h1>IGN<span>ITE.</span></h1>
+
+    <p class="hero-description">
+        Your Minecraft experience, brought together.
+        Discover a new way to manage and launch
+        Minecraft on Android.
+    </p>
+
+    <div class="hero-actions">
+        <a href="#about" class="primary-button">
+            Discover IGNITE ↗
+        </a>
+
+        <a href="#features" class="secondary-button">
+            Explore features
+        </a>
+    </div>
+
+    <p class="hero-note">
+        An independent project. Currently in development.
+    </p>
+
+</section>
+
+<!-- PRODUCT PREVIEW -->
+
+<section class="preview-section">
+
+    <div class="preview">
+
+        <div class="preview-top">
+            <div class="preview-logo">
+                IGN<span>ITE</span>
+            </div>
+            <span>ANDROID LAUNCHER</span>
+        </div>
+
+        <div class="preview-content">
+
+            <div class="preview-label">
+                YOUR NEXT MINECRAFT EXPERIENCE
+            </div>
+
+            <h2>One launcher.<br>More possibilities.</h2>
+
+            <p>
+                Built to bring your Minecraft versions,
+                worlds and launcher experience together.
+            </p>
+
+        </div>
+
+        <div class="preview-orb"></div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section features-section" id="features">
+
+    <div class="section-heading">
+
+        <div class="section-tag">WHAT IGNITE BRINGS</div>
+
+        <h2>Everything starts<br>with a better experience.</h2>
+
         <p>
-            IGNITE is an Android Minecraft launcher project
-            designed to bring Minecraft management and
-            launching features together in one place.
+            IGNITE is being developed with a focus on
+            bringing essential Minecraft launcher
+            experiences into one place.
         </p>
-    </section>
 
-    <section id="features">
-        <h2>Features</h2>
-        <div class="features">
-            <div class="card">
-                <h3>Version Management</h3>
-                <p>Manage your Minecraft versions in one place.</p>
-            </div>
+    </div>
 
-            <div class="card">
-                <h3>World Library</h3>
-                <p>Keep your Minecraft worlds organised.</p>
-            </div>
+    <div class="feature-grid">
 
-            <div class="card">
-                <h3>Engine System</h3>
-                <p>Explore the IGNITE engine and its development.</p>
+        <article class="feature-card">
+            <div class="feature-number">01 / VERSIONS</div>
+            <h3>Version Management</h3>
+            <p>
+                Keep your Minecraft version selection
+                organised through the launcher.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-number">02 / WORLDS</div>
+            <h3>World Library</h3>
+            <p>
+                A dedicated place for managing and
+                organising your Minecraft worlds.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-number">03 / MODS</div>
+            <h3>Mod Management</h3>
+            <p>
+                Explore the launcher's planned
+                mod management experience.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-number">04 / ENGINE</div>
+            <h3>Engine Integration</h3>
+            <p>
+                An integrated engine connection
+                experience as part of IGNITE.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-number">05 / INTERFACE</div>
+            <h3>Simple Interface</h3>
+            <p>
+                A central interface designed to
+                make launcher navigation easier.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-number">06 / PROJECT</div>
+            <h3>Growing Project</h3>
+            <p>
+                IGNITE continues to evolve with
+                ongoing development and improvements.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+    <div class="about-grid">
+
+        <div class="about-text">
+
+            <div class="section-tag">ABOUT THE PROJECT</div>
+
+            <h2>Made with an idea.<br>Built with passion.</h2>
+
+            <p>
+                IGNITE is an independent Android Minecraft
+                launcher project focused on making Minecraft
+                management more accessible and organised.
+            </p>
+
+            <p>
+                From version selection to world management,
+                the project aims to bring useful tools into
+                one unified launcher experience.
+            </p>
+
+        </div>
+
+        <div class="about-box">
+
+            <div class="big">IGNITE.</div>
+
+            <p>
+                An independent project exploring
+                a better Minecraft launcher experience
+                for Android.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DEVELOPMENT -->
+
+<section class="section roadmap-section" id="roadmap">
+
+    <div class="section-heading">
+
+        <div class="section-tag">PROJECT PROGRESS</div>
+
+        <h2>Building something<br>worth experiencing.</h2>
+
+        <p>
+            Follow the development of IGNITE
+            as the project continues to grow.
+        </p>
+
+    </div>
+
+    <div class="roadmap">
+
+        <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div>
+                <div class="status">In development</div>
+                <h3>Launcher Interface</h3>
+                <p>
+                    Developing the main application
+                    interface and navigation.
+                </p>
             </div>
         </div>
-    </section>
 
-    <section id="download">
-        <h2>Coming Soon</h2>
+        <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div>
+                <div class="status">In development</div>
+                <h3>Launcher Integration</h3>
+                <p>
+                    Working on the underlying launcher
+                    and engine connection.
+                </p>
+            </div>
+        </div>
+
+        <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div>
+                <div class="status">Planned</div>
+                <h3>Public Release</h3>
+                <p>
+                    Preparing the project for
+                    a future public release.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DOWNLOAD -->
+
+<section class="download-section" id="download">
+
+    <div class="download-box">
+
+        <div class="section-tag">THE JOURNEY BEGINS</div>
+
+        <h2>IGNITE is coming.</h2>
+
         <p>
-            IGNITE is under development.
-            Stay tuned for future updates and releases.
+            The project is currently under development.
+            Stay tuned for release information and
+            future updates.
         </p>
-    </section>
+
+        <span class="primary-button">
+            Coming Soon
+        </span>
+
+    </div>
+
+</section>
+
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-    © 2026 IGNITE Launcher. All rights reserved.
+
+    <div class="footer-content">
+
+        <a href="#home" class="brand">
+            <div class="brand-icon">I</div>
+            IGN<span>ITE</span>
+        </a>
+
+        <div class="footer-copy">
+            © 2026 IGNITE Launcher. Independent project.
+        </div>
+
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#roadmap">Updates</a>
+        </div>
+
+    </div>
+
 </footer>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("navLinks");
+    const button = document.querySelector(".menu-toggle");
+
+    menu.classList.toggle("active");
+
+    button.setAttribute(
+        "aria-expanded",
+        menu.classList.contains("active")
+    );
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+        document.querySelector(".menu-toggle")
+            .setAttribute("aria-expanded", "false");
+    });
+});
+</script>
 
 </body>
 </html>
-
