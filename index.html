@@ -271,6 +271,59 @@ button {
     font-size: 26px;
     cursor: pointer;
 }
+
+    
+/* IGNITE Animated Menu Icon */
+
+.menu-toggle {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    transition:
+        transform 0.55s cubic-bezier(.22, 1, .36, 1),
+        opacity 0.3s ease,
+        width 0.4s ease;
+}
+
+/* Open: three lines become two horizontal lines */
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(4px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    transform: translateY(-4px);
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-4px);
+}
+
+/* Optional focus styling */
+.menu-toggle:focus-visible {
+    outline: 2px solid #E32636;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+
 /* HERO */
 
 .hero {
@@ -847,10 +900,14 @@ footer {
         IGN<span>ITE</span>
     </a>
 
-    <button class="menu-toggle"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-        onclick="toggleMenu()">☰</button>
+    
+<button class="menu-toggle" id="menuToggle"
+        aria-label="Open menu"
+        aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
 
     <nav class="nav-links" id="navLinks">
         <a href="#home">Home</a>
