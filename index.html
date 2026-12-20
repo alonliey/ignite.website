@@ -10,11 +10,28 @@
 <meta name="description" content="Meet IGNITE, a Minecraft launcher for Android. A new way to manage and experience Minecraft.">
 
 <style>
+
 @font-face {
     font-family: "SF Pro Display";
-    src: local("SF Pro Display");
-    font-weight: 100 900;
+    src: url("fonts/SF_PRO_DISPLAY_REGULAR.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
 }
+
+@font-face {
+    font-family: "SF Pro Display";
+    src: url("fonts/SF_PRO_DISPLAY_MEDIUM.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "SF Pro Display";
+    src: url("fonts/SF_PRO_DISPLAY_BOLD.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+
 
 :root {
     --red: #c82032;
@@ -935,7 +952,8 @@ footer {
         </a>
 
         <div class="footer-copy">
-            © 2026 IGNITE Launcher. Independent project.
+            © 2026 IGNITE Launcher. Not affiliated with
+Mojang Studios or Microsoft.
         </div>
 
         <div class="footer-links">
@@ -949,6 +967,7 @@ footer {
 </footer>
 
 <script>
+
 function toggleMenu() {
     const menu = document.getElementById("navLinks");
     const button = document.querySelector(".menu-toggle");
@@ -961,13 +980,24 @@ function toggleMenu() {
     );
 }
 
+function closeMenu() {
+    const menu = document.getElementById("navLinks");
+    const button = document.querySelector(".menu-toggle");
+
+    menu.classList.remove("active");
+    button.setAttribute("aria-expanded", "false");
+}
+
 document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("navLinks").classList.remove("active");
-        document.querySelector(".menu-toggle")
-            .setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", closeMenu);
 });
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
 </script>
 
 </body>
