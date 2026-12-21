@@ -1036,7 +1036,22 @@ footer {
 .menu-toggle {
     display: flex;
 }
-    
+
+/* IGNITE — Remove Blue Tap Highlight */
+
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove mouse/touch focus outline,
+   but preserve keyboard accessibility */
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+    outline: none;
+}
+
 </style>
 </head>
 
