@@ -691,25 +691,159 @@ button {
     background: var(--red);
 }
 
-/* FOOTER */
-
+/* =====================================
+   IGNITE — PROFESSIONAL FOOTER
+===================================== */
 
 footer {
     border-top: 1px solid var(--border);
-    padding: 35px 8%;
+    padding: 40px 8% 25px;
     background: var(--black);
 }
 
-.footer-copy {
-    color: var(--muted);
-    font-size: 12px;
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.footer-brand {
+    flex-shrink: 0;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    flex-wrap: wrap;
 }
 
 .footer-links {
     display: flex;
-    gap: 22px;
-    font-size: 12px;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
     color: var(--gray);
+}
+
+.footer-links a {
+    transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: #FFFFFF;
+}
+
+/* SOCIAL LINKS */
+
+.footer-social-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.footer-social-label {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 1px;
+    color: var(--gray);
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-social-link {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 12px;
+
+    transition: transform 0.25s ease,
+                background 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.footer-social-link img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    display: block;
+}
+
+.footer-social-link:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* COPYRIGHT */
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 28px auto 0;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-copy {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer-note {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .footer-right {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .footer-social-area {
+        flex-wrap: wrap;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
 }
     
 
@@ -1209,32 +1343,84 @@ footer {
 
 </main>
 
+
 <!-- FOOTER -->
 
 <footer>
-
     <div class="footer-content">
 
-        <a href="#home" class="brand">
-    <img src="ignite-icon.png" alt="IGNITE Logo" class="brand-icon">
-    <span class="brand-name">IGNITE</span>
+        <!-- BRAND -->
+        <a href="#home" class="brand footer-brand">
+            <img
+                src="ignite-icon.png"
+                alt="IGNITE Logo"
+                class="brand-icon"
+            >
+            <span class="brand-name">IGNITE</span>
         </a>
 
-        <div class="footer-copy">
-            © 2027  Ignite Launcher. Not affiliated with
-Mojang Studios or Microsoft.
-        </div>
+        <!-- FOOTER RIGHT -->
+        <div class="footer-right">
 
-        <div class="footer-links">
-            <a href="#about">About</a>
-            <a href="#features">Features</a>
-            <a href="#roadmap">Updates</a>
+            <!-- NAVIGATION -->
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#roadmap">Updates</a>
+            </div>
+
+            <!-- SOCIAL LINKS -->
+            <div class="footer-social-area">
+
+                <span class="footer-social-label">
+                    FOLLOW IGNITE
+                </span>
+
+                <div class="footer-socials">
+
+                    <!-- GITHUB -->
+                    <a
+                        href="https://github.com/alonliey"
+                        class="footer-social-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="IGNITE on GitHub"
+                    >
+                        <img src="ic_github.png" alt="GitHub">
+                    </a>
+
+                    <!-- DISCORD -->
+                    <a
+                        href="https://discord.gg/bV7tgexxfM"
+                        class="footer-social-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="IGNITE on Discord"
+                    >
+                        <img src="ic_discord.png" alt="Discord">
+                    </a>
+
+                </div>
+            </div>
+
         </div>
 
     </div>
 
-</footer>
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
 
+        <div class="footer-copy">
+            © 2027 Ignite Launcher. Not affiliated with
+            Mojang Studios or Microsoft.
+        </div>
+
+        <div class="footer-note">
+            Built for Minecraft on Android.
+        </div>
+
+    </div>
+</footer>
 
 <script>
 
