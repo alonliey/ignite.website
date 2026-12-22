@@ -1151,6 +1151,15 @@ button:focus:not(:focus-visible) {
     border-color: rgba(255, 69, 84, 0.55);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), 0 0 22px rgba(227, 38, 54, 0.08);
 }
+
+/* IGNITE — Selected comment highlight */
+.ignite-shoutout-card.ignite-comment-selected {
+    outline: 1px solid rgba(227, 38, 54, 0.65);
+    outline-offset: 2px;
+    border-color: rgba(227, 38, 54, 0.65);
+    box-shadow: 0 0 12px rgba(227, 38, 54, 0.10);
+}
+
 .ignite-card-top {
     display: flex;
     align-items: center;
@@ -1277,11 +1286,6 @@ button:focus:not(:focus-visible) {
 @keyframes ignite-live-pulse {
     0%, 100% { opacity: 1; box-shadow: 0 0 0 4px rgba(227, 38, 54, 0.12), 0 0 14px rgba(227, 38, 54, 0.55); }
     50% { opacity: 0.55; box-shadow: 0 0 0 7px rgba(227, 38, 54, 0.05), 0 0 7px rgba(227, 38, 54, 0.25); }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .ignite-marquee:hover .ignite-marquee-track {
-        animation-play-state: paused;
-    }
 }
 @media (max-width: 750px) {
     .ignite-marquee { padding: 21px 0 23px; }
@@ -1813,27 +1817,84 @@ document.addEventListener("keydown", event => {
     }
 });
 
-
-/* IGNITE — Click a comment to slow down the marquee */
+/* IGNITE — Smart comment selection and marquee speed */
 (() => {
     const marquee = document.querySelector(".ignite-marquee");
-    const track = marquee?.querySelector(".ignite-marquee-track");
+    const track = document.querySelector("#igniteCreatorTrack");
 
     if (!marquee || !track) return;
 
-    let isSlow = false;
+    const NORMAL_SPEED = 1;
+    const SLOW_SPEED = 0.015;
 
-    marquee.addEventListener("click", (event) => {
-        // Only react when a creator/comment item is clicked
-        if (!event.target.closest(".ignite-marquee-group")) return;
+    let selectedCard = null;
 
-        isSlow = !isSlow;
-
-        track.getAnimations().forEach((animation) => {
-            animation.updatePlaybackRate(isSlow ? 0.100 : 1);
+    function setMarqueeSpeed(speed) {
+        track.getAnimations().forEach(animation => {
+            animation.updatePlaybackRate(speed);
             animation.play();
         });
+    }
+
+    function resetSelection() {
+        if (selectedCard) {
+            selectedCard.classList.remove(
+                "ignite-comment-selected"
+            );
+
+            selectedCard = null;
+        }
+
+        setMarqueeSpeed(NORMAL_SPEED);
+    }
+
+    // Handle clicks on creator comment cards
+    document.addEventListener("click", event => {
+        const target = event.target;
+
+        if (!(target instanceof Element)) {
+            resetSelection();
+            return;
+        }
+
+        const clickedCard = target.closest(
+            ".ignite-shoutout-card"
+        );
+
+        // A creator comment was clicked
+        if (clickedCard && marquee.contains(clickedCard)) {
+
+            // Remove the previous selection
+            if (selectedCard) {
+                selectedCard.classList.remove(
+                    "ignite-comment-selected"
+                );
+            }
+
+            // Select the newly clicked card
+            selectedCard = clickedCard;
+
+            selectedCard.classList.add(
+                "ignite-comment-selected"
+            );
+
+            // Keep moving, but extremely slowly
+            setMarqueeSpeed(SLOW_SPEED);
+
+            return;
+        }
+
+        // Any click outside a creator comment resets it
+        resetSelection();
     });
+
+    // Restore normal speed whenever the page scrolls
+    window.addEventListener(
+        "scroll",
+        resetSelection,
+        { passive: true }
+    );
+
 })();
 
 </script>
