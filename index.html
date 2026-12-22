@@ -1052,6 +1052,159 @@ button:focus:not(:focus-visible) {
     outline: none;
 }
 
+/* IGNITE — Continuous Right-to-Left Animation */
+
+.ignite-marquee {
+    --marquee-gap: clamp(28px, 5vw, 76px);
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 23px 0;
+    background: #111114;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    isolation: isolate;
+}
+
+/* Smooth fading edges */
+
+.ignite-marquee::before,
+.ignite-marquee::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    width: clamp(34px, 8vw, 120px);
+    pointer-events: none;
+}
+
+.ignite-marquee::before {
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        #111114 0%,
+        rgba(17, 17, 20, 0) 100%
+    );
+}
+
+.ignite-marquee::after {
+    right: 0;
+    background: linear-gradient(
+        270deg,
+        #111114 0%,
+        rgba(17, 17, 20, 0) 100%
+    );
+}
+
+/* Moving track */
+
+.ignite-marquee-track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    will-change: transform;
+    animation: ignite-marquee-scroll 30s linear infinite;
+}
+
+/* Text group */
+
+.ignite-marquee-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--marquee-gap);
+    padding-right: var(--marquee-gap);
+}
+
+/* Text styling */
+
+.ignite-marquee-word {
+    flex: 0 0 auto;
+    color: #D5D5DC;
+    font-size: clamp(12px, 1.35vw, 15px);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+/* IGNITE red accent */
+
+.ignite-marquee-word.accent {
+    color: var(--red-light);
+}
+
+/* Red separator dots */
+
+.ignite-marquee-dot {
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 12px rgba(227, 38, 54, 0.45);
+}
+
+/* Continuous right-to-left movement */
+
+@keyframes ignite-marquee-scroll {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* Pause on hover */
+
+@media (hover: hover) and
+       (prefers-reduced-motion: no-preference) {
+
+    .ignite-marquee:hover .ignite-marquee-track {
+        animation-play-state: paused;
+    }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 750px) {
+
+    .ignite-marquee {
+        --marquee-gap: 28px;
+        padding: 19px 0;
+    }
+
+    .ignite-marquee-track {
+        animation-duration: 24s;
+    }
+
+    .ignite-marquee-word {
+        letter-spacing: 0.14em;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ignite-marquee-track {
+        animation: none;
+        transform: none;
+    }
+
+    .ignite-marquee-group[aria-hidden="true"] {
+        display: none;
+    }
+
+    .ignite-marquee {
+        overflow-x: auto;
+    }
+}
+
 </style>
 </head>
 
@@ -1118,6 +1271,103 @@ button:focus:not(:focus-visible) {
     <p class="hero-note">
         An independent project. Currently in development.
     </p>
+
+</section>
+
+<!-- CONTINUOUS MARQUEE -->
+
+<section class="ignite-marquee"
+         aria-label="IGNITE launcher highlights">
+
+    <div class="ignite-marquee-track">
+
+        <!-- FIRST TEXT GROUP -->
+
+        <div class="ignite-marquee-group">
+
+            <span class="ignite-marquee-word accent">
+                IGNITE
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                MINECRAFT ON ANDROID
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                VERSION MANAGEMENT
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                WORLD LIBRARY
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                MOD MANAGEMENT
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                ONE LAUNCHER
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+        </div>
+
+
+        <!-- SECOND GROUP: SEAMLESS LOOP -->
+
+        <div class="ignite-marquee-group"
+             aria-hidden="true">
+
+            <span class="ignite-marquee-word accent">
+                IGNITE
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                MINECRAFT ON ANDROID
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                VERSION MANAGEMENT
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                WORLD LIBRARY
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                MOD MANAGEMENT
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+            <span class="ignite-marquee-word">
+                ONE LAUNCHER
+            </span>
+
+            <span class="ignite-marquee-dot"></span>
+
+        </div>
+
+    </div>
 
 </section>
 
