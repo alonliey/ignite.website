@@ -1830,7 +1830,7 @@ document.addEventListener("keydown", event => {
         isSlow = !isSlow;
 
         track.getAnimations().forEach((animation) => {
-            animation.updatePlaybackRate(isSlow ? 0.015 : 1);
+            animation.updatePlaybackRate(isSlow ? 0.100 : 1);
             animation.play();
         });
     });
