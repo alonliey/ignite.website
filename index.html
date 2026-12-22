@@ -1052,157 +1052,253 @@ button:focus:not(:focus-visible) {
     outline: none;
 }
 
-/* IGNITE — Continuous Right-to-Left Animation */
-
+/* IGNITE — Creator spotlight + community demo marquee */
 .ignite-marquee {
-    --marquee-gap: clamp(28px, 5vw, 76px);
     position: relative;
     width: 100%;
     overflow: hidden;
-    padding: 23px 0;
-    background: #111114;
+    padding: 25px 0 29px;
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(227, 38, 54, 0.10), transparent 42%),
+        #111114;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     isolation: isolate;
 }
-
-/* Smooth fading edges */
-
+.ignite-marquee-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    max-width: 1240px;
+    margin: 0 auto 17px;
+    padding: 0 clamp(18px, 4vw, 44px);
+}
+.ignite-marquee-heading-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #F4F4F5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+}
+.ignite-marquee-live-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: var(--red-light);
+    box-shadow: 0 0 0 4px rgba(227, 38, 54, 0.12), 0 0 14px rgba(227, 38, 54, 0.55);
+    animation: ignite-live-pulse 1.8s ease-in-out infinite;
+}
+.ignite-marquee-heading-note {
+    color: #888892;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-align: right;
+    text-transform: uppercase;
+}
 .ignite-marquee::before,
 .ignite-marquee::after {
     content: "";
     position: absolute;
-    z-index: 2;
-    top: 0;
+    z-index: 3;
+    top: 48px;
     bottom: 0;
-    width: clamp(34px, 8vw, 120px);
+    width: clamp(24px, 5vw, 76px);
     pointer-events: none;
 }
-
 .ignite-marquee::before {
     left: 0;
-    background: linear-gradient(
-        90deg,
-        #111114 0%,
-        rgba(17, 17, 20, 0) 100%
-    );
+    background: linear-gradient(90deg, #111114 0%, rgba(17, 17, 20, 0) 100%);
 }
-
 .ignite-marquee::after {
     right: 0;
-    background: linear-gradient(
-        270deg,
-        #111114 0%,
-        rgba(17, 17, 20, 0) 100%
-    );
+    background: linear-gradient(270deg, #111114 0%, rgba(17, 17, 20, 0) 100%);
 }
-
-/* Moving track */
-
 .ignite-marquee-track {
     display: flex;
     width: max-content;
-    align-items: center;
+    align-items: stretch;
     will-change: transform;
-    animation: ignite-marquee-scroll 30s linear infinite;
+    animation: ignite-marquee-scroll 52s linear infinite;
 }
-
-/* Text group */
-
 .ignite-marquee-group {
     display: flex;
     flex: 0 0 auto;
-    align-items: center;
-    gap: var(--marquee-gap);
-    padding-right: var(--marquee-gap);
+    align-items: stretch;
+    gap: 16px;
+    padding: 3px 16px 5px 0;
 }
-
-/* Text styling */
-
-.ignite-marquee-word {
-    flex: 0 0 auto;
-    color: #D5D5DC;
-    font-size: clamp(12px, 1.35vw, 15px);
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    line-height: 1;
-    white-space: nowrap;
+.ignite-shoutout-card {
+    display: flex;
+    flex: 0 0 316px;
+    flex-direction: column;
+    min-height: 184px;
+    padding: 15px 16px 14px;
+    overflow: hidden;
+    border: 1px solid #303037;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #1B1B20 0%, #151518 100%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.ignite-shoutout-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 69, 84, 0.55);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), 0 0 22px rgba(227, 38, 54, 0.08);
+}
+.ignite-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.ignite-creator {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+}
+.ignite-creator-avatar {
+    position: relative;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4A2027, #222229 72%);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+}
+.ignite-creator-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+.ignite-creator-meta {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+.ignite-creator-label {
+    color: var(--red-light);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
 }
-
-/* IGNITE red accent */
-
-.ignite-marquee-word.accent {
-    color: var(--red-light);
+.ignite-creator-name {
+    overflow: hidden;
+    color: #F4F4F5;
+    font-size: 14px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
-
-/* Red separator dots */
-
-.ignite-marquee-dot {
+.ignite-demo-pill {
     flex: 0 0 auto;
-    width: 6px;
-    height: 6px;
+    padding: 5px 7px;
+    border: 1px solid rgba(255, 69, 84, 0.25);
+    border-radius: 999px;
+    background: rgba(227, 38, 54, 0.09);
+    color: #FF7B86;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+}
+.ignite-card-divider {
+    height: 1px;
+    margin: 12px 0 10px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+}
+.ignite-comment-byline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+.ignite-comment-avatar {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,0.14);
     border-radius: 50%;
-    background: var(--red);
-    box-shadow: 0 0 12px rgba(227, 38, 54, 0.45);
+    background: linear-gradient(135deg, #71313A, #34343D);
+    color: #FFFFFF;
+    font-size: 8px;
+    font-weight: 800;
 }
-
-/* Continuous right-to-left movement */
-
+.ignite-comment-user {
+    color: #DADAE0;
+    font-size: 10px;
+    font-weight: 750;
+}
+.ignite-comment-tag {
+    margin-left: auto;
+    color: #777781;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.ignite-comment-text {
+    margin: 0;
+    color: #C4C4CD;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+.ignite-comment-disclaimer {
+    margin-top: auto;
+    padding-top: 9px;
+    color: #777781;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
 @keyframes ignite-marquee-scroll {
-    from {
-        transform: translate3d(0, 0, 0);
-    }
-
-    to {
-        transform: translate3d(-50%, 0, 0);
-    }
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
 }
-
-/* Pause on hover */
-
-@media (hover: hover) and
-       (prefers-reduced-motion: no-preference) {
-
+@keyframes ignite-live-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 4px rgba(227, 38, 54, 0.12), 0 0 14px rgba(227, 38, 54, 0.55); }
+    50% { opacity: 0.55; box-shadow: 0 0 0 7px rgba(227, 38, 54, 0.05), 0 0 7px rgba(227, 38, 54, 0.25); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .ignite-marquee:hover .ignite-marquee-track {
         animation-play-state: paused;
     }
 }
-
-/* Mobile responsive */
-
 @media (max-width: 750px) {
-
-    .ignite-marquee {
-        --marquee-gap: 28px;
-        padding: 19px 0;
-    }
-
-    .ignite-marquee-track {
-        animation-duration: 24s;
-    }
-
-    .ignite-marquee-word {
-        letter-spacing: 0.14em;
-    }
+    .ignite-marquee { padding: 21px 0 23px; }
+    .ignite-marquee-heading { margin-bottom: 13px; }
+    .ignite-marquee-heading-main { font-size: 9px; letter-spacing: 0.14em; }
+    .ignite-marquee-heading-note { font-size: 7px; }
+    .ignite-marquee::before,
+    .ignite-marquee::after { top: 42px; width: 20px; }
+    .ignite-marquee-track { animation-duration: 46s; }
+    .ignite-marquee-group { gap: 11px; padding-right: 11px; }
+    .ignite-shoutout-card { flex-basis: 286px; min-height: 184px; padding: 13px 13px 12px; }
 }
-
-/* Accessibility */
-
 @media (prefers-reduced-motion: reduce) {
-
-    .ignite-marquee-track {
-        animation: none;
-        transform: none;
-    }
-
-    .ignite-marquee-group[aria-hidden="true"] {
-        display: none;
-    }
-
-    .ignite-marquee {
-        overflow-x: auto;
-    }
+    .ignite-marquee-track,
+    .ignite-marquee-live-dot { animation: none; }
+    .ignite-marquee-group[aria-hidden="true"] { display: none; }
+    .ignite-marquee { overflow-x: auto; }
 }
 
 </style>
@@ -1274,102 +1370,80 @@ button:focus:not(:focus-visible) {
 
 </section>
 
-<!-- CONTINUOUS MARQUEE -->
-
-<section class="ignite-marquee"
-         aria-label="IGNITE launcher highlights">
-
-    <div class="ignite-marquee-track">
-
-        <!-- FIRST TEXT GROUP -->
-
-        <div class="ignite-marquee-group">
-
-            <span class="ignite-marquee-word accent">
-                IGNITE
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                MINECRAFT ON ANDROID
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                VERSION MANAGEMENT
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                WORLD LIBRARY
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                MOD MANAGEMENT
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                ONE LAUNCHER
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
+<!-- IGNITE CREATOR SPOTLIGHT MARQUEE -->
+<section class="ignite-marquee" aria-label="Unstable SMP creator spotlights and fictional IGNITE fan comments">
+    <div class="ignite-marquee-heading">
+        <div class="ignite-marquee-heading-main">
+            <span class="ignite-marquee-live-dot" aria-hidden="true"></span>
+            <span>UNSTABLE SMP CREATOR SPOTLIGHTS</span>
         </div>
-
-
-        <!-- SECOND GROUP: SEAMLESS LOOP -->
-
-        <div class="ignite-marquee-group"
-             aria-hidden="true">
-
-            <span class="ignite-marquee-word accent">
-                IGNITE
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                MINECRAFT ON ANDROID
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                VERSION MANAGEMENT
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                WORLD LIBRARY
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                MOD MANAGEMENT
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-            <span class="ignite-marquee-word">
-                ONE LAUNCHER
-            </span>
-
-            <span class="ignite-marquee-dot"></span>
-
-        </div>
-
+        <span class="ignite-marquee-heading-note">Fan-made concept · Not endorsements</span>
     </div>
-
+    <div class="ignite-marquee-track" id="igniteCreatorTrack">
+        <div class="ignite-marquee-group" id="igniteCreatorGroup"></div>
+    </div>
 </section>
+<script>
+(() => {
+    const creatorFeed = [{"name": "Peentar", "skin": "Peentar", "comment": "The launcher layout looks clean. Nice to see a Minecraft project taking shape!"}, {"name": "4Blaze", "skin": "4Blaze", "comment": "The dark UI and red accents give IGNITE a clear visual identity."}, {"name": "Conexion", "skin": "Conexion", "comment": "Keeping Minecraft versions and worlds organised in one place is a useful idea."}, {"name": "LuigiToan", "skin": "LuigiToan", "comment": "IGNITE has a distinct style. It will be interesting to see how it develops."}, {"name": "Flowtives", "skin": "Flowtives", "comment": "A focused launcher experience is a welcome concept for Minecraft players."}, {"name": "ClownPierce", "skin": "ClownPierce", "comment": "The presentation is sharp, and the scrolling creator cards add energy."}, {"name": "ManePear", "skin": "ManePear", "comment": "Simple layout and bold identity. The design is coming together."}, {"name": "PlanetLord", "skin": "PlanetLord", "comment": "A launcher concept centred on the Minecraft community is an interesting direction."}, {"name": "Eggchan", "skin": "Eggchan", "comment": "The small interface details make the page feel more lively."}, {"name": "Wifies", "skin": "Wifies", "comment": "Clean presentation and a clear focus for the project."}, {"name": "TheobaldTheBird", "skin": "TheobaldTheBird", "comment": "The creator cards give the page a community-focused feel."}, {"name": "Wemmbu", "skin": "Wemmbu", "comment": "The smooth marquee is a fun visual detail for IGNITE."}, {"name": "FlameFrags", "skin": "FlameFragsMC", "comment": "The red-and-black theme works well with the IGNITE name."}, {"name": "ParrotX2", "skin": "ParrotX2", "comment": "A neat Minecraft launcher concept with a clear visual direction."}, {"name": "SpokeIsHere", "skin": "SpokeIsHere", "comment": "The interface feels focused and modern."}];
+
+    const fanNames = [
+        "@BlockBuilder", "@EnderExplorer", "@PixelPilot", "@CraftingNova",
+        "@RedstoneEcho", "@NetherNomad", "@CreeperCraft", "@ObsidianGG",
+        "@TorchRunner", "@QuartzQuest", "@DiamondDude", "@BiomeBreeze",
+        "@ChunkChampion", "@LavaLamp", "@SpawnPoint"
+    ];
+
+    const group = document.getElementById("igniteCreatorGroup");
+    const track = document.getElementById("igniteCreatorTrack");
+    if (!group || !track) return;
+
+    creatorFeed.forEach((creator, index) => {
+        const card = document.createElement("article");
+        card.className = "ignite-shoutout-card";
+
+        const avatarURL = `https://mc-heads.net/avatar/${encodeURIComponent(creator.skin)}/80.png`;
+        const initials = creator.name.slice(0, 1).toUpperCase();
+        const fan = fanNames[index % fanNames.length];
+
+        card.innerHTML = `
+            <div class="ignite-card-top">
+                <div class="ignite-creator">
+                    <div class="ignite-creator-avatar">
+                        <span aria-hidden="true">${initials}</span>
+                        <img src="${avatarURL}" alt="" loading="lazy" decoding="async"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div class="ignite-creator-meta">
+                        <span class="ignite-creator-label">Creator spotlight</span>
+                        <span class="ignite-creator-name"></span>
+                    </div>
+                </div>
+                <span class="ignite-demo-pill">FAN CONCEPT</span>
+            </div>
+            <div class="ignite-card-divider"></div>
+            <div class="ignite-comment-byline">
+                <span class="ignite-comment-avatar">${fan.slice(1, 3).toUpperCase()}</span>
+                <span class="ignite-comment-user">${fan}</span>
+                <span class="ignite-comment-tag">Sample fan comment</span>
+            </div>
+            <p class="ignite-comment-text"></p>
+            <span class="ignite-comment-disclaimer">Fictional fan-made example · Not a quote or endorsement from ${creator.name}</span>
+        `;
+        card.querySelector(".ignite-creator-name").textContent = creator.name;
+        card.querySelector(".ignite-comment-text").textContent = `“${creator.comment}”`;
+        group.appendChild(card);
+    });
+
+    const duplicate = group.cloneNode(true);
+    duplicate.removeAttribute("id");
+    duplicate.setAttribute("aria-hidden", "true");
+    duplicate.querySelectorAll("img").forEach(img => {
+        img.loading = "eager";
+    });
+    track.appendChild(duplicate);
+})();
+</script>
 
 <!-- PRODUCT PREVIEW -->
 
