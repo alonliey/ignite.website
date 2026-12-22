@@ -1813,6 +1813,29 @@ document.addEventListener("keydown", event => {
     }
 });
 
+
+/* IGNITE — Click a comment to slow down the marquee */
+(() => {
+    const marquee = document.querySelector(".ignite-marquee");
+    const track = marquee?.querySelector(".ignite-marquee-track");
+
+    if (!marquee || !track) return;
+
+    let isSlow = false;
+
+    marquee.addEventListener("click", (event) => {
+        // Only react when a creator/comment item is clicked
+        if (!event.target.closest(".ignite-marquee-group")) return;
+
+        isSlow = !isSlow;
+
+        track.getAnimations().forEach((animation) => {
+            animation.updatePlaybackRate(isSlow ? 0.015 : 1);
+            animation.play();
+        });
+    });
+})();
+
 </script>
 
 </body>
