@@ -1428,7 +1428,7 @@ button:focus:not(:focus-visible) {
                 <span class="ignite-comment-tag">Sample fan comment</span>
             </div>
             <p class="ignite-comment-text"></p>
-            <span class="ignite-comment-disclaimer">Fictional fan-made example · Not a quote or endorsement from ${creator.name}</span>
+            <span class="ignite-comment-disclaimer">${creator.name}</span>
         `;
         card.querySelector(".ignite-creator-name").textContent = creator.name;
         card.querySelector(".ignite-comment-text").textContent = `“${creator.comment}”`;
