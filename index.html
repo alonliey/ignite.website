@@ -716,9 +716,11 @@ footer {
 
 .footer-right {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 36px;
-    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 24px;
+    flex-wrap: nowrap;
 }
 
 .footer-links {
@@ -735,6 +737,26 @@ footer {
 
 .footer-links a:hover {
     color: #FFFFFF;
+}
+
+/* IGNITE — Responsive footer */
+
+@media (max-width: 700px) {
+    .footer-content {
+        flex-wrap: wrap;
+    }
+
+    .footer-right {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .footer-links {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
 }
 
 /* SOCIAL LINKS */
@@ -759,8 +781,8 @@ footer {
 }
 
 .footer-social-link {
-    width: 42px;
-    height: 42px;
+    width: 34px;
+    height: 34px;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -775,8 +797,8 @@ footer {
 }
 
 .footer-social-link img {
-    width: 21px;
-    height: 21px;
+    width: 18px;
+    height: 18px;
     object-fit: contain;
     display: block;
 }
