@@ -6,6 +6,28 @@
     <meta name="theme-color" content="#0B0B0D">
     <link rel="icon" type="image/png" href="ignite-icon.png">
     <style>
+
+/* IGNITE — Glassmorphism Navbar */
+
+.navbar {
+    background: rgba(11, 11, 13, 0.68);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Glass effect for mobile dropdown */
+
+@media (max-width: 750px) {
+    .nav-links {
+        background: rgba(17, 17, 20, 0.82);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        backdrop-filter: blur(22px) saturate(180%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+}
+        
 @font-face {
     font-family: "SF Pro Display";
     src: url("fonts/SF_PRO_DISPLAY_REGULAR.ttf") format("truetype");
