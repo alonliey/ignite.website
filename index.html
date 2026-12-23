@@ -2179,6 +2179,39 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     link.addEventListener("click", closeMenu);
 });
 
+/* =====================================
+   IGNITE — SMART AUTO-CLOSE MENU
+===================================== */
+
+// Close menu when someone clicks outside it
+document.addEventListener("click", function(event) {
+
+    const menu = document.getElementById("navLinks");
+    const button = document.getElementById("menuToggle");
+
+    if (!menu || !button) return;
+
+    const clickedInsideMenu = menu.contains(event.target);
+    const clickedToggle = button.contains(event.target);
+
+    if (!clickedInsideMenu && !clickedToggle) {
+        closeMenu();
+    }
+
+});
+
+
+// Automatically close menu when the page scrolls
+window.addEventListener("scroll", function() {
+
+    const menu = document.getElementById("navLinks");
+
+    if (menu && menu.classList.contains("active")) {
+        closeMenu();
+    }
+
+}, { passive: true });
+
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         closeMenu();
