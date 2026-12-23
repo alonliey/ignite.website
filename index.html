@@ -1327,6 +1327,170 @@ button:focus:not(:focus-visible) {
     .ignite-marquee { overflow-x: auto; }
 }
 
+/* =====================================
+   IGNITE — NEW PROFESSIONAL FOOTER
+===================================== */
+
+.ignite-footer {
+    padding: 55px 8% 22px;
+    background: var(--black);
+    border-top: 1px solid var(--border);
+}
+
+.ignite-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ignite-footer-main {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.2fr) 2.8fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.ignite-footer-brand {
+    display: inline-flex;
+    margin-bottom: 15px;
+    text-decoration: none;
+}
+
+.ignite-footer-description {
+    max-width: 260px;
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ignite-footer-groups {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.ignite-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.ignite-footer-column h3 {
+    margin: 0 0 5px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.ignite-footer-column > a {
+    color: var(--gray);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.ignite-footer-column > a:hover {
+    color: #ffffff;
+}
+
+
+/* SOCIAL ICONS */
+
+.ignite-footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.ignite-footer-socials a {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 9px;
+    background: rgba(255,255,255,0.04);
+
+    transition: transform 0.2s ease,
+                background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.ignite-footer-socials img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.ignite-footer-socials a:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(227,38,54,0.5);
+}
+
+
+/* COPYRIGHT */
+
+.ignite-footer-bottom {
+    margin-top: 42px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.ignite-footer-bottom p {
+    margin: 0;
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .ignite-footer-main {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .ignite-footer-groups {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .ignite-footer {
+        padding: 40px 7% 20px;
+    }
+
+    .ignite-footer-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 30px;
+    }
+
+    .ignite-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 30px;
+    }
+
+}
+
 </style>
 </head>
 
