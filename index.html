@@ -2858,5 +2858,255 @@ document.addEventListener("keydown", event => {
 
 </script>
 
+/* ============================================
+   IGNITE — CIRCULAR CAROUSEL CONTROLLER
+============================================ */
+
+(() => {
+
+    const carousel = document.querySelector(
+        "[data-ignite-carousel]"
+    );
+
+    if (!carousel) return;
+
+    const cards = Array.from(
+        carousel.querySelectorAll(".ignite-item-card")
+    );
+
+    const counter = carousel.querySelector(
+        "[data-ignite-counter]"
+    );
+
+    const toggle = carousel.querySelector(
+        "[data-ignite-toggle]"
+    );
+
+    if (cards.length !== 4) {
+        console.warn(
+            "IGNITE carousel requires exactly four cards."
+        );
+        return;
+    }
+
+    const positions = [
+        "is-active",
+        "is-next",
+        "is-hidden-left",
+        "is-prev"
+    ];
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let activeIndex = 0;
+    let sequenceIndex = 1;
+    let timer = null;
+    let isVisible = false;
+    let userPaused = false;
+
+
+    /* UPDATE CARD POSITIONS */
+
+    function updateCarousel(animate = true) {
+
+        const cardToReposition = cards[
+            (activeIndex + 1) % cards.length
+        ];
+
+        // Avoid an unwanted transition for the outgoing card
+        if (animate) {
+            cardToReposition.classList.add(
+                "is-no-transition"
+            );
+        }
+
+        cards.forEach(card => {
+            card.classList.remove(...positions);
+        });
+
+        cards.forEach((card, index) => {
+
+            const offset = (
+                index - activeIndex + cards.length
+            ) % cards.length;
+
+            card.classList.add(positions[offset]);
+
+            // Only the central card is exposed to assistive technology
+            card.setAttribute(
+                "aria-hidden",
+                offset === 0 ? "false" : "true"
+            );
+
+        });
+
+        // Update sequence counter
+        if (counter) {
+
+            counter.textContent =
+                String(sequenceIndex).padStart(2, "0")
+                + " / 04";
+
+        }
+
+        // Restore transitions after the hidden card has repositioned
+        if (animate) {
+
+            requestAnimationFrame(() => {
+
+                requestAnimationFrame(() => {
+
+                    cardToReposition.classList.remove(
+                        "is-no-transition"
+                    );
+
+                });
+
+            });
+
+        }
+
+    }
+
+
+    /* MOVE TO THE NEXT CARD */
+
+    function advanceCarousel() {
+
+        activeIndex = (
+            activeIndex - 1 + cards.length
+        ) % cards.length;
+
+        sequenceIndex = (
+            sequenceIndex % cards.length
+        ) + 1;
+
+        updateCarousel(true);
+
+    }
+
+
+    /* STOP AUTOMATIC MOVEMENT */
+
+    function stopCarousel() {
+
+        if (timer !== null) {
+            clearInterval(timer);
+            timer = null;
+        }
+
+    }
+
+
+    /* CONTROL AUTOMATIC MOVEMENT */
+
+    function syncCarousel() {
+
+        stopCarousel();
+
+        if (
+            !isVisible ||
+            userPaused ||
+            document.hidden ||
+            reducedMotion.matches
+        ) {
+            return;
+        }
+
+        timer = setInterval(
+            advanceCarousel,
+            1500
+        );
+
+    }
+
+
+    /* PAUSE / RESUME BUTTON */
+
+    if (toggle) {
+
+        toggle.addEventListener("click", () => {
+
+            userPaused = !userPaused;
+
+            toggle.textContent = userPaused
+                ? "Resume animation"
+                : "Pause animation";
+
+            toggle.setAttribute(
+                "aria-pressed",
+                String(userPaused)
+            );
+
+            syncCarousel();
+
+        });
+
+        if (reducedMotion.matches) {
+
+            toggle.disabled = true;
+            toggle.textContent = "Animation reduced";
+
+        }
+
+    }
+
+
+    /* RUN ONLY WHEN THE SECTION IS VISIBLE */
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            entries => {
+
+                isVisible = entries.some(
+                    entry => entry.isIntersecting
+                );
+
+                syncCarousel();
+
+            },
+            {
+                threshold: 0.2
+            }
+        );
+
+        observer.observe(carousel);
+
+    } else {
+
+        isVisible = true;
+        syncCarousel();
+
+    }
+
+
+    /* PAUSE WHEN THE BROWSER TAB IS HIDDEN */
+
+    document.addEventListener(
+        "visibilitychange",
+        syncCarousel
+    );
+
+
+    /* RESPECT DEVICE MOTION PREFERENCES */
+
+    if (reducedMotion.addEventListener) {
+
+        reducedMotion.addEventListener(
+            "change",
+            syncCarousel
+        );
+
+    }
+
+
+    // Set the initial card positions
+    updateCarousel(false);
+
+})();
+
 </body>
 </html>
