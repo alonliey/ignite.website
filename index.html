@@ -1664,6 +1664,414 @@ button:focus:not(:focus-visible) {
         inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 }
 
+/* ============================================
+   IGNITE — PREMIUM CIRCULAR CARD SHOWCASE
+============================================ */
+
+.ignite-showcase-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 100px 7% 75px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 55%,
+            rgba(255, 0, 62, 0.055),
+            transparent 55%
+        ),
+        #09090b;
+
+    border-top: 1px solid var(--border);
+}
+
+.ignite-showcase-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* HEADING */
+
+.ignite-showcase-heading {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.ignite-showcase-heading .section-tag {
+    margin-bottom: 16px;
+}
+
+.ignite-showcase-heading h2 {
+    margin: 0 0 16px;
+    color: #fff;
+
+    font-size: clamp(32px, 5vw, 55px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+}
+
+.ignite-showcase-heading p {
+    max-width: 480px;
+    margin: 0 auto;
+
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* CAROUSEL CONTAINER */
+
+.ignite-carousel {
+    width: 100%;
+    max-width: 940px;
+    margin: 0 auto;
+}
+
+.ignite-carousel-stage {
+    position: relative;
+    width: 100%;
+    height: 430px;
+
+    overflow: hidden;
+    perspective: 1200px;
+
+    --ignite-card-shift: clamp(180px, 27vw, 285px);
+}
+
+
+/* INDIVIDUAL CARDS */
+
+.ignite-item-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: clamp(175px, 21vw, 245px);
+    aspect-ratio: 285 / 360;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 18px 22px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 25px;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(255,255,255,0.28),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.20),
+            rgba(255,255,255,0.07)
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.17),
+        0 15px 35px rgba(0,0,0,0.24);
+
+    transform-origin: center center;
+    backface-visibility: hidden;
+
+    transition:
+        transform 850ms cubic-bezier(0.57, 0.1, 0.32, 0.91),
+        opacity 700ms ease,
+        filter 700ms ease;
+
+    will-change: transform, opacity;
+
+    z-index: 1;
+}
+
+
+/* CARD IMAGE */
+
+.ignite-item-art {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ignite-item-art img {
+    display: block;
+
+    width: 76%;
+    height: 90%;
+
+    object-fit: contain;
+    object-position: center;
+
+    image-rendering: pixelated;
+
+    filter: drop-shadow(
+        0 12px 14px rgba(0,0,0,0.28)
+    );
+
+    user-select: none;
+    pointer-events: none;
+}
+
+
+/* CARD LABEL */
+
+.ignite-item-card > span {
+    display: block;
+
+    color: rgba(255,255,255,0.95);
+
+    font-family: monospace;
+    font-size: 17px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+    text-align: center;
+
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+
+/* ACTIVE — CENTRE CARD */
+
+.ignite-item-card.is-active {
+    opacity: 1;
+    visibility: visible;
+
+    z-index: 5;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1)
+        rotateY(0deg)
+        rotateZ(0deg);
+
+    filter: brightness(1.12);
+
+    border-color: rgba(255,255,255,0.28);
+
+    box-shadow:
+        0 20px 55px rgba(0,0,0,0.38),
+        0 0 30px rgba(255,0,62,0.09),
+        inset 0 1px 0 rgba(255,255,255,0.24);
+}
+
+
+/* LEFT CARD */
+
+.ignite-item-card.is-prev {
+    opacity: 0.58;
+    visibility: visible;
+
+    z-index: 2;
+
+    transform:
+        translate(
+            calc(-50% - var(--ignite-card-shift)),
+            -50%
+        )
+        scale(0.78)
+        rotateY(23deg)
+        rotateZ(-3deg);
+
+    filter: brightness(0.72) blur(0.5px);
+}
+
+
+/* RIGHT CARD */
+
+.ignite-item-card.is-next {
+    opacity: 0.58;
+    visibility: visible;
+
+    z-index: 2;
+
+    transform:
+        translate(
+            calc(-50% + var(--ignite-card-shift)),
+            -50%
+        )
+        scale(0.78)
+        rotateY(-23deg)
+        rotateZ(3deg);
+
+    filter: brightness(0.72) blur(0.5px);
+}
+
+
+/* CARD OUTSIDE THE VISIBLE THREE-CARD VIEW */
+
+.ignite-item-card.is-hidden-left {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 0;
+
+    transform:
+        translate(
+            calc(-50% - var(--ignite-card-shift) * 2),
+            -50%
+        )
+        scale(0.60)
+        rotateY(30deg);
+}
+
+
+/* PREVENT AN UNWANTED CROSS-SCREEN MOVEMENT */
+
+.ignite-item-card.is-no-transition {
+    transition: none !important;
+}
+
+
+/* CAROUSEL FOOTER */
+
+.ignite-carousel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    max-width: 700px;
+
+    margin: 5px auto 0;
+    padding: 15px 5px 0;
+
+    border-top: 1px solid rgba(255,255,255,0.09);
+}
+
+.ignite-carousel-caption {
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.ignite-carousel-counter {
+    color: #fff;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.ignite-carousel-toggle {
+    padding: 8px 12px;
+
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.045);
+
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+
+    font-size: 11px;
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.ignite-carousel-toggle:hover {
+    color: #fff;
+    background: rgba(255,0,62,0.10);
+    border-color: rgba(255,0,62,0.38);
+}
+
+
+/* TABLET */
+
+@media (max-width: 800px) {
+
+    .ignite-showcase-section {
+        padding: 80px 5% 60px;
+    }
+
+    .ignite-carousel-stage {
+        height: 365px;
+    }
+
+    .ignite-carousel-stage {
+        --ignite-card-shift: clamp(145px, 27vw, 210px);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .ignite-showcase-section {
+        padding: 70px 0 48px;
+    }
+
+    .ignite-showcase-heading {
+        padding: 0 7%;
+    }
+
+    .ignite-showcase-heading h2 {
+        font-size: clamp(31px, 8vw, 39px);
+    }
+
+    .ignite-showcase-heading p {
+        font-size: 13px;
+    }
+
+    .ignite-carousel-stage {
+        height: 325px;
+        --ignite-card-shift: clamp(112px, 31vw, 132px);
+    }
+
+    .ignite-item-card {
+        width: clamp(118px, 37vw, 155px);
+        padding: 17px 10px 15px;
+        border-radius: 19px;
+    }
+
+    .ignite-item-card > span {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .ignite-item-card.is-prev,
+    .ignite-item-card.is-next {
+        filter: brightness(0.70);
+    }
+
+    .ignite-carousel-footer {
+        margin-left: 7%;
+        margin-right: 7%;
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ignite-item-card {
+        transition: none !important;
+    }
+
+    }
+
 </style>
 </head>
 
@@ -1839,6 +2247,141 @@ button:focus:not(:focus-visible) {
     </div>
 
 </section>
+
+<!-- =====================================
+     IGNITE — CIRCULAR ITEM SHOWCASE
+===================================== -->
+
+<section class="ignite-showcase-section" id="item-showcase">
+
+    <div class="ignite-showcase-inner">
+
+        <!-- HEADING -->
+        <div class="ignite-showcase-heading">
+
+            <div class="section-tag">
+                THE WORLD OF MINECRAFT
+            </div>
+
+            <h2>
+                Every item has<br>
+                its own story.
+            </h2>
+
+            <p>
+                Discover the items that make
+                every Minecraft adventure unique.
+            </p>
+
+        </div>
+
+
+        <!-- CIRCULAR CAROUSEL -->
+        <div
+            class="ignite-carousel"
+            data-ignite-carousel
+            role="region"
+            aria-label="Minecraft item showcase"
+            aria-roledescription="carousel"
+        >
+
+            <div class="ignite-carousel-stage">
+
+                <!-- SWORD — INITIAL ACTIVE CARD -->
+                <article class="ignite-item-card is-active">
+
+                    <div class="ignite-item-art">
+                        <img
+                            src="Diamond_Sword.png"
+                            alt="Minecraft diamond sword"
+                            draggable="false"
+                        >
+                    </div>
+
+                    <span>SWORD</span>
+
+                </article>
+
+                <!-- POTION — NEXT CARD -->
+                <article class="ignite-item-card is-next">
+
+                    <div class="ignite-item-art">
+                        <img
+                            src="vanilla_potion-png.png"
+                            alt="Minecraft potion"
+                            draggable="false"
+                        >
+                    </div>
+
+                    <span>POTION</span>
+
+                </article>
+
+                <!-- STICK — HIDDEN CARD -->
+                <article class="ignite-item-card is-hidden-left">
+
+                    <div class="ignite-item-art">
+                        <img
+                            src="Stick.png"
+                            alt="Minecraft stick"
+                            draggable="false"
+                        >
+                    </div>
+
+                    <span>STICK</span>
+
+                </article>
+
+                <!-- DIAMOND — PREVIOUS CARD -->
+                <article class="ignite-item-card is-prev">
+
+                    <div class="ignite-item-art">
+                        <img
+                            src="Diamond.png"
+                            alt="Minecraft diamond"
+                            draggable="false"
+                        >
+                    </div>
+
+                    <span>DIAMOND</span>
+
+                </article>
+
+            </div>
+
+            <!-- CAROUSEL FOOTER -->
+            <div class="ignite-carousel-footer">
+
+                <span class="ignite-carousel-caption">
+                    MINECRAFT ESSENTIALS
+                </span>
+
+                <span
+                    class="ignite-carousel-counter"
+                    data-ignite-counter
+                    aria-hidden="true"
+                >
+                    01 / 04
+                </span>
+
+                <button
+                    class="ignite-carousel-toggle"
+                    type="button"
+                    aria-pressed="false"
+                    data-ignite-toggle
+                >
+                    Pause animation
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END IGNITE ITEM SHOWCASE -->
 
 <!-- FEATURES -->
 
