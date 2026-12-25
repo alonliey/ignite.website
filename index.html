@@ -2860,6 +2860,235 @@ document.addEventListener("keydown", event => {
 
 })();
 
+/* =====================================
+   IGNITE — ITEM SHOWCASE CAROUSEL
+   Preserves existing CSS transitions
+===================================== */
+
+(() => {
+    "use strict";
+
+    const carousel = document.querySelector(
+        "[data-ignite-carousel]"
+    );
+
+    if (!carousel) return;
+
+    const stage = carousel.querySelector(
+        ".ignite-carousel-stage"
+    );
+
+    if (!stage) return;
+
+    const cards = Array.from(
+        stage.querySelectorAll(".ignite-item-card")
+    );
+
+    const counter = carousel.querySelector(
+        "[data-ignite-counter]"
+    );
+
+    const toggleButton = carousel.querySelector(
+        "[data-ignite-toggle]"
+    );
+
+    const STATES = [
+        "is-active",
+        "is-next",
+        "is-hidden-left",
+        "is-prev"
+    ];
+
+    // This controller expects the four existing carousel cards.
+    if (cards.length !== 4) return;
+
+    // Check that each state is assigned to exactly one card.
+    const validStates = STATES.every(state =>
+        cards.filter(card =>
+            card.classList.contains(state)
+        ).length === 1
+    );
+
+    if (!validStates) return;
+
+    const ROTATION_INTERVAL = 4200;
+
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let activeIndex = cards.findIndex(card =>
+        card.classList.contains("is-active")
+    );
+
+    let isPaused = prefersReducedMotion;
+    let rotationTimer = null;
+
+    /* UPDATE COUNTER */
+
+    function updateCounter() {
+        if (!counter) return;
+
+        const current = String(
+            activeIndex + 1
+        ).padStart(2, "0");
+
+        const total = String(
+            cards.length
+        ).padStart(2, "0");
+
+        counter.textContent = `${current} / ${total}`;
+    }
+
+    /* UPDATE PAUSE / RESUME BUTTON */
+
+    function updateButton() {
+        if (!toggleButton) return;
+
+        toggleButton.textContent = isPaused
+            ? "Resume animation"
+            : "Pause animation";
+
+        toggleButton.setAttribute(
+            "aria-pressed",
+            String(isPaused)
+        );
+    }
+
+    /* CHANGE CARD STATE */
+
+    function setCardState(card, newState, skipTransition = false) {
+
+        if (skipTransition) {
+            card.classList.add("is-no-transition");
+        }
+
+        card.classList.remove(...STATES);
+        card.classList.add(newState);
+
+        if (skipTransition) {
+            window.requestAnimationFrame(() => {
+                card.classList.remove("is-no-transition");
+            });
+        }
+    }
+
+    /* ROTATE CAROUSEL */
+
+    function rotateCarousel() {
+
+        const activeCard = cards.find(card =>
+            card.classList.contains("is-active")
+        );
+
+        const nextCard = cards.find(card =>
+            card.classList.contains("is-next")
+        );
+
+        const hiddenCard = cards.find(card =>
+            card.classList.contains("is-hidden-left")
+        );
+
+        const previousCard = cards.find(card =>
+            card.classList.contains("is-prev")
+        );
+
+        if (
+            !activeCard ||
+            !nextCard ||
+            !hiddenCard ||
+            !previousCard
+        ) {
+            stopCarousel();
+            return;
+        }
+
+        // Remember which card becomes active.
+        activeIndex = cards.indexOf(nextCard);
+
+        // Bring the hidden card to the right without
+        // an unwanted cross-screen transition.
+        setCardState(
+            hiddenCard,
+            "is-next",
+            true
+        );
+
+        // Let the existing CSS animate the other cards.
+        setCardState(activeCard, "is-prev");
+        setCardState(nextCard, "is-active");
+        setCardState(previousCard, "is-hidden-left");
+
+        updateCounter();
+    }
+
+    /* STOP AUTOMATIC ROTATION */
+
+    function stopCarousel() {
+        if (rotationTimer !== null) {
+            window.clearInterval(rotationTimer);
+            rotationTimer = null;
+        }
+    }
+
+    /* START AUTOMATIC ROTATION */
+
+    function startCarousel() {
+
+        if (
+            isPaused ||
+            document.hidden ||
+            rotationTimer !== null
+        ) {
+            return;
+        }
+
+        rotationTimer = window.setInterval(
+            rotateCarousel,
+            ROTATION_INTERVAL
+        );
+    }
+
+    /* PAUSE / RESUME */
+
+    function setPaused(paused) {
+        isPaused = paused;
+
+        updateButton();
+
+        if (isPaused) {
+            stopCarousel();
+        } else {
+            startCarousel();
+        }
+    }
+
+    if (toggleButton) {
+        toggleButton.addEventListener("click", () => {
+            setPaused(!isPaused);
+        });
+    }
+
+    /* HANDLE BROWSER TAB VISIBILITY */
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (document.hidden) {
+            stopCarousel();
+        } else {
+            startCarousel();
+        }
+
+    });
+
+    /* INITIALISE */
+
+    updateCounter();
+    updateButton();
+    startCarousel();
+
+})();
+
 </script>
 
 </body>
